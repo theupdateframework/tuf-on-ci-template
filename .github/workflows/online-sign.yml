@@ -29,7 +29,7 @@ jobs:
           permission-actions: write
 
       - id: online-sign
-        uses: theupdateframework/tuf-on-ci/actions/online-sign@662382a8295b89a9d538390ce8b9bb85b207a93d # v0.21.0
+        uses: theupdateframework/tuf-on-ci/actions/online-sign@93b976c27af00668cb89da60672a51319ed0d595 # v0.22.0
         with:
           token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
           gcp_workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
@@ -49,7 +49,7 @@ jobs:
       contents: read # for checking out the repository
     steps:
       - name: Update the issue for the workflow
-        uses: theupdateframework/tuf-on-ci/actions/update-issue@662382a8295b89a9d538390ce8b9bb85b207a93d # v0.21.0
+        uses: theupdateframework/tuf-on-ci/actions/update-issue@93b976c27af00668cb89da60672a51319ed0d595 # v0.22.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           success: ${{ !contains(needs.*.result, 'failure') }}
